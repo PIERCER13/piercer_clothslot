@@ -1,4 +1,4 @@
-# piercer_clothslot
+﻿# piercer_clothslot
 
 [English](README.md)
 
@@ -20,7 +20,7 @@ Permissão in-game: grupos em `Config.permissoesBridge` (via `framezero_bridge`)
 ## Idioma
 
 - O seletor `PT / EN` no topo da NUI troca o idioma na hora e salva a escolha naquele navegador.
-- Os textos da NUI ficam em `I18N` no `web/app.js`; as mensagens do chat, F8 e painel na tela ficam em `Config.textos` (`config.lua`).
+- Os textos da NUI ficam em `I18N` no `web/app.js`; as mensagens do chat, F8 e painel na tela ficam em `Config.textos` (`config/shared.lua`).
 
 ## O que faz
 
@@ -48,4 +48,7 @@ o `data/index.lua`, gerado fora do jogo pelos scripts em PowerShell:
 
 ## Ajustes
 
-- `config.lua`: comandos (`/clothslot`, `/roupaslot`), permissões, taxa de envio do dump (`velocidadeEnvio`), teclas padrão (`PAGEDOWN`/`PAGEUP`), posição e intervalo do HUD (`painel`), modelos aceitos, mapa de componentes `0–11` e textos de aviso.
+- `config/shared.lua`: comandos (`/clothslot`, `/roupaslot`), permissões, taxa de envio do dump (`velocidadeEnvio`), teclas padrão (`PAGEDOWN`/`PAGEUP`), posição e intervalo do HUD (`painel`), modelos aceitos, mapa de componentes `0–11` e textos de aviso.
+
+## Licença
+Consulte [LICENSE.md](LICENSE.md) para os termos de licença comercial.
