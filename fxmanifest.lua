@@ -11,7 +11,13 @@ ui_page "web/index.html"
 
 shared_scripts {
     "@framezero_bridge/import.lua",
-    "config/shared.lua"
+    "config/general.lua",
+    "locales/pt.lua",
+    "locales/en.lua",
+    "locales/es.lua",
+    "locales/fr.lua",
+    "locales/pl.lua",
+    "shared/locale.lua"
 }
 
 client_scripts {
@@ -38,6 +44,7 @@ dependencies {
 
 escrow_ignore {
     "config/*.lua",
+    "locales/*.lua",
     "data/index.lua",
     "tools/*.ps1",
     "README.md",
