@@ -6,7 +6,7 @@
 ]]
 
 Locales = Locales or {}
-Locales["pt-br"] = {
+Locales["pt"] = {
     noPermission = "Você não tem permissão para usar o ClothSlot.",
     panelEnabled = "Painel ligado. Digite /roupaslot painel de novo para desligar.",
     panelDisabled = "Painel desligado.",
