@@ -1,4 +1,4 @@
-﻿--[[
+--[[
     PIERCER CLOTHSLOT - POLSKIE TEKSTY / POLISH TEXTS
 
     [PT] Arquivo aberto. Mude só o texto depois do "=". Mantenha os %s e %d.
