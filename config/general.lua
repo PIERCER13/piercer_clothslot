@@ -1,4 +1,4 @@
-﻿--[[
+--[[
     PIERCER CLOTHSLOT - CONFIGURAÇÃO GERAL / GENERAL SETTINGS
 
     [PT] Arquivo aberto: pode editar à vontade. Reinicie o resource depois de salvar.
