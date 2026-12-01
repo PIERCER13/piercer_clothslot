@@ -9,12 +9,12 @@
       data/index.lua         índice de pastas gerado pelos scripts em tools/ / folder index
 ]]
 
--- Idioma / Language: "pt-br" | "en" | "es" | "fr" | "pl"
+-- Idioma / Language: "pt" | "en" | "es" | "fr" | "pl"
 -- Configuração compartilhada (client & server) / Shared configuration (client & server)
 Config = {}
 
--- Idioma / Language: "pt-br" | "en" | "es" | "fr" | "pl"
-Config.Locale = "pt-br"
+-- Idioma / Language: "pt" | "en" | "es" | "fr" | "pl"
+Config.Locale = "pt"
 
 -- Comandos que abrem a interface NUI do clothslot / Commands that open the clothslot NUI
 Config.comandos = {
