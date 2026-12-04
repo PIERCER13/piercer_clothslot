@@ -124,15 +124,15 @@ local function mostrarRoupaAtual(ped)
 		if colecao and colecao ~= '' then
 			origem = ('%s_%s_%03d'):format(colecao, nomes[peca], numero)
 		end
-		linhas[#linhas + 1] = ('%s: slot %d, textura %d (%s)'):format(nomes[peca], slot, textura, origem)
+		linhas[#linhas + 1] = textos.atualLinha:format(nomes[peca], slot, textura, origem)
 	end
 
-	print('^3[roupaslot] Vestindo agora:^7\n' .. table.concat(linhas, '\n'))
+	print('^3[roupaslot] ' .. textos.atualCabecalho .. '^7\n' .. table.concat(linhas, '\n'))
 	avisar('aviso', textos.vejaConsole)
 end
 
 local function mostrarColecoes(ped)
-	local linhas = { 'colecao | peca | quantidade | slots do jogo' }
+	local linhas = { textos.colecoesCabecalho }
 	local quantidade = GetPedCollectionsCount(ped)
 
 	for i = 0, quantidade - 1 do
@@ -143,12 +143,12 @@ local function mostrarColecoes(ped)
 				local primeiro = GetPedDrawableGlobalIndexFromCollection(ped, peca, colecao, 0)
 				local ultimo = GetPedDrawableGlobalIndexFromCollection(ped, peca, colecao, total - 1)
 				local nome = colecao == '' and '(base)' or colecao
-				linhas[#linhas + 1] = ('%s | %s | %d | %d a %d'):format(nome, nomes[peca], total, primeiro, ultimo)
+				linhas[#linhas + 1] = textos.colecoesFaixa:format(nome, nomes[peca], total, primeiro, ultimo)
 			end
 		end
 	end
 
-	print('^3[roupaslot] Coleções carregadas:^7\n' .. table.concat(linhas, '\n'))
+	print('^3[roupaslot] ' .. textos.colecoesTitulo .. '^7\n' .. table.concat(linhas, '\n'))
 	avisar('aviso', textos.colecoesCarregadas:format(quantidade))
 end
 
@@ -210,7 +210,7 @@ local function desenharPainel()
 			local nome = nomes[item.peca]
 			local chave = ('%s|%s|%d'):format(item.colecao, nome, item.numero)
 			linhas[#linhas + 1] = {
-				cabecalho = ('%s_%s_%03d   slot %d   textura %d'):format(item.colecao, nome, item.numero, item.slot, item.textura),
+				cabecalho = textos.painelLinha:format(item.colecao, nome, item.numero, item.slot, item.textura),
 				pasta = painelCaminhos[chave] or textos.painelSemPasta,
 			}
 		end
@@ -298,8 +298,8 @@ end
 
 RegisterCommand('roupaslot_proxima', function() passar(1) end, false)
 RegisterCommand('roupaslot_anterior', function() passar(-1) end, false)
-RegisterKeyMapping('roupaslot_proxima', 'Roupaslot: próxima roupa', 'keyboard', Config.teclas.proxima)
-RegisterKeyMapping('roupaslot_anterior', 'Roupaslot: roupa anterior', 'keyboard', Config.teclas.anterior)
+RegisterKeyMapping('roupaslot_proxima', textos.teclaProxima, 'keyboard', Config.teclas.proxima)
+RegisterKeyMapping('roupaslot_anterior', textos.teclaAnterior, 'keyboard', Config.teclas.anterior)
 
 RegisterNetEvent('style_roupaslot:resultadoBusca', function(texto, total, achados)
 	if total == 0 then
@@ -321,7 +321,7 @@ RegisterNetEvent('style_roupaslot:resultadoBusca', function(texto, total, achado
 		linhas[#linhas + 1] = ('%s_%s_%03d | slot %s | %s'):format(colecao, peca, numero, tostring(slot), pasta)
 	end
 
-	print(('^3[roupaslot] Busca por "%s":^7\n%s'):format(texto, table.concat(linhas, '\n')))
+	print('^3[roupaslot] ' .. textos.buscaCabecalho:format(texto) .. '^7\n' .. table.concat(linhas, '\n'))
 	avisar('sucesso', textos.buscaResumo:format(total, texto, #achados))
 end)
 
