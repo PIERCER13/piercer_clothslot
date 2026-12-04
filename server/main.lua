@@ -218,13 +218,12 @@ for _, cmd in ipairs(comandos) do
 				TriggerClientEvent('piercer_clothslot:openUI', src)
 			else
 				TriggerClientEvent('piercer_clothslot:run', src, args)
-				TriggerClientEvent('style_roupaslot:run', src, args)
 			end
 		else
 			if framezero and framezero.Notify then
-				framezero.Notify(src, 'error', 'Você não tem permissão para usar este comando.', 5000)
+				framezero.Notify(src, 'error', textos.semPermissao, 5000)
 			else
-				TriggerClientEvent('Notify', src, 'negado', 'Sem permissão.', 5000)
+				TriggerClientEvent('Notify', src, 'negado', textos.semPermissao, 5000)
 			end
 		end
 	end, false)
