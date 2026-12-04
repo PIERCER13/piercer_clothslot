@@ -21,7 +21,7 @@ In-game permission: groups in `Config.permissoesBridge` (via `framezero_bridge`)
 ## Language
 
 - Use the `PT / EN` selector at the top of the NUI to switch languages; the choice is remembered in that browser.
-- NUI texts live in `I18N` inside `web/app.js`; chat, F8 and on-screen HUD messages live in `Config.textos` (`config/general.lua`).
+- NUI texts live in `I18N` inside `web/js/app.js`; chat, F8 and on-screen HUD messages live in `locales/` (`Config.Locale`: pt, en, es, fr, pl).
 
 ## What it does
 
@@ -49,7 +49,20 @@ the two and is built outside the game with the included PowerShell scripts:
 
 ## Settings
 
-- `config/general.lua`: commands (`/clothslot`, `/roupaslot`), permissions, dump transfer rate (`velocidadeEnvio`), default cycle keys (`PAGEDOWN`/`PAGEUP`), on-screen HUD position/interval (`painel`), allowed ped models, `0–11` component map and chat/HUD messages.
+- `config/general.lua`: commands (`/clothslot`, `/roupaslot`), permissions, dump transfer rate (`velocidadeEnvio`), default cycle keys (`PAGEDOWN`/`PAGEUP`), on-screen HUD position/interval (`painel`), allowed ped models, `0–11` component map. Messages live in `locales/`.
+
+## Folder structure
+
+```
+client/    commands, on-screen panel and NUI
+server/    permissions, index search and dump
+shared/    locale.lua
+config/    general.lua (open)
+locales/   pt, en, es, fr, pl messages
+data/      folder index and dumps
+tools/     PowerShell index scripts
+web/       interface (css/, js/)
+```
 
 ## License
 See [LICENSE.md](LICENSE.md) for commercial licensing terms.
