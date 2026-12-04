@@ -20,7 +20,7 @@ Permissão in-game: grupos em `Config.permissoesBridge` (via `framezero_bridge`)
 ## Idioma
 
 - O seletor `PT / EN` no topo da NUI troca o idioma na hora e salva a escolha naquele navegador.
-- Os textos da NUI ficam em `I18N` no `web/app.js`; as mensagens do chat, F8 e painel na tela ficam em `Config.textos` (`config/general.lua`).
+- Os textos da NUI ficam em `I18N` no `web/js/app.js`; as mensagens do chat, F8 e painel na tela ficam em `locales/` (`Config.Locale`: pt, en, es, fr, pl).
 
 ## O que faz
 
@@ -48,7 +48,20 @@ o `data/index.lua`, gerado fora do jogo pelos scripts em PowerShell:
 
 ## Ajustes
 
-- `config/general.lua`: comandos (`/clothslot`, `/roupaslot`), permissões, taxa de envio do dump (`velocidadeEnvio`), teclas padrão (`PAGEDOWN`/`PAGEUP`), posição e intervalo do HUD (`painel`), modelos aceitos, mapa de componentes `0–11` e textos de aviso.
+- `config/general.lua`: comandos (`/clothslot`, `/roupaslot`), permissões, taxa de envio do dump (`velocidadeEnvio`), teclas padrão (`PAGEDOWN`/`PAGEUP`), posição e intervalo do HUD (`painel`), modelos aceitos, mapa de componentes `0–11`. As mensagens ficam em `locales/`.
+
+## Estrutura de pastas
+
+```
+client/    comandos, painel na tela e NUI
+server/    permissões, busca no índice e dump
+shared/    locale.lua
+config/    general.lua (aberto)
+locales/   mensagens em pt, en, es, fr, pl
+data/      índice de pastas e dumps
+tools/     scripts PowerShell do índice
+web/       interface (css/, js/)
+```
 
 ## Licença
 Consulte [LICENSE.md](LICENSE.md) para os termos de licença comercial.
